@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>2027 정미년 신년운세 타로</title>
+<meta name="claude:search" content="2027년 정미년 신년운세를 보는 타로 카드 뽑기 페이지입니다. 타로 22장 중 4장을 골라 총운, 연애운, 재물운, 일·학업운을 확인하고 결과를 복사할 수 있습니다. 한자 未가 새겨진 붉은 카드 뒷면이 특징입니다. Korean New Year fortune tarot.">
+<style>
+:root{color-scheme:light;--bg:#fbeef0;--ink:#2b1220;--red:#a61e36;--gold:#8a6210;--panel:#fff}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#1c1230;--ink:#f3e9f2;--red:#b52a43;--gold:#e6bb62;--panel:#2a1d42}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#1c1230;--ink:#f3e9f2;--red:#b52a43;--gold:#e6bb62;--panel:#2a1d42}
+*{box-sizing:border-box}
+:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Nanum Myeongjo",AppleMyungjo,Batang,serif;line-height:1.7;word-break:keep-all}
+main{max-width:480px;margin:auto;padding:28px 16px;text-align:center}
+h1{font-size:1.7rem;line-height:1.35;margin:0 0 16px}
+input,button{font:inherit}
+input{width:100%;padding:11px;border:1px solid var(--gold);border-radius:8px;background:var(--panel);color:var(--ink);text-align:center}
+#deck{display:grid;grid-template-columns:repeat(6,1fr);gap:7px}
+.c{aspect-ratio:2/3;padding:0;background:var(--red);color:#f7d98f;border:4px double #f7d98f;border-radius:7px;font-size:1.25rem;cursor:pointer;transition:.2s}
+.c:disabled{opacity:.25;transform:translateY(-7px)}
+article{background:var(--panel);border-top:3px solid var(--gold);border-radius:4px;padding:14px 16px;margin:12px 0;text-align:left}
+article small{color:var(--gold);font-weight:700}
+article h2{margin:2px 0;font-size:1.2rem}
+article p{margin:4px 0 0}
+.btn{width:100%;margin-top:8px;padding:12px;border:1px solid var(--red);border-radius:8px;background:var(--red);color:#fff;cursor:pointer}
+.sub{background:none;color:var(--ink);border-color:var(--gold)}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+footer{margin-top:24px;font-size:.8rem;opacity:.7}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<h1>2027 정미년<br>붉은 양의 해 타로</h1>
+<noscript>파일 미리보기에서는 카드가 열리지 않아요. PC의 Chrome 같은 브라우저로 열어 주세요.</noscript>
+<section id="pick" hidden>
+<input id="name" placeholder="이름 (안 써도 돼요)" maxlength="12" aria-label="이름">
+<p id="ask" aria-live="polite"></p>
+<div id="deck"></div>
+</section>
+<section id="result" hidden>
+<h2 id="title"></h2>
+<div id="cards"></div>
+<button class="btn" id="copy"></button>
+<button class="btn sub" id="again">다시 뽑기</button>
+</section>
+<footer>재미로 보는 운세예요. 좋은 말은 챙기고, 나머지는 가볍게 넘기세요.</footer>
+</main>
+<script>
+const D=`바보|🎒|새 출발의 해. 가볍게 첫발을 떼세요|뜻밖의 만남이 설렘을 줘요|충동구매만 막으면 무난해요|낯선 분야에서 기회가 와요
+마법사|🪄|가진 재능이 결과가 되는 해|먼저 표현하면 통해요|내 기술이 돈이 돼요|주도한 일이 성과를 내요
+여사제|🌙|서두르지 말고 직감을 믿어 보세요|조용히 깊어지는 인연이 있어요|지키는 재테크가 유리해요|공부와 자격증 준비에 좋아요
+여황제|🌾|풍요와 결실이 따르는 해|듬뿍 사랑받는 시기예요|살림이 넉넉해져요|창작과 기획이 빛나요
+황제|👑|기반을 단단히 세우는 해|책임감 있는 모습이 믿음을 줘요|계획한 만큼 모여요|이끄는 역할을 맡게 돼요
+교황|🔑|좋은 조언자를 만나요|소개로 진지한 인연이 닿아요|정석대로 굴리는 것이 답이에요|선배의 도움으로 올라서요
+연인|💞|중요한 선택이 행복을 열어요|마음이 통하는 최고의 시기|함께 상의하면 실수가 줄어요|협업에서 좋은 짝을 만나요
+전차|🐎|밀고 나가면 이기는 해|적극적인 고백이 통해요|움직인 만큼 들어와요|승진과 합격의 기운이 강해요
+힘|🦁|부드러운 끈기가 이겨요|이해심이 갈등을 녹여요|꾸준한 저축이 힘이 돼요|어려운 과제를 해내요
+은둔자|🏮|나를 돌아보며 내실을 다져요|혼자만의 시간 뒤에 인연이 와요|아끼는 것이 버는 해|한 우물을 파면 인정받아요
+운명의 수레바퀴|🎡|흐름이 좋게 바뀌는 전환점|우연한 만남이나 재회가 있어요|뜻밖의 수입이 생겨요|이동과 변화의 기회가 와요
+정의|⚖️|노력한 만큼 정직하게 돌아와요|주고받는 균형이 중요해요|계약서는 꼼꼼히 보세요|공정한 평가를 받아요
+매달린 사람|🙃|잠시 멈추면 새 길이 보여요|기다림이 필요한 때예요|큰돈은 신중히 움직이세요|관점을 바꾸면 풀려요
+죽음|🦋|낡은 것을 끝내고 새로 태어나요|지난 마음을 정리하면 새 사랑이 와요|새는 지출을 끊어내세요|전환과 새 도전에 좋아요
+절제|🏺|균형 잡힌 편안한 한 해|천천히 스며드는 사랑|수입과 지출이 안정돼요|조율하는 능력이 빛나요
+악마|⛓️|나를 묶는 습관을 끊을 때|강한 끌림, 집착은 조심하세요|빚과 투기는 피하세요|지치기 전에 쉬어 가세요
+탑|⚡|예상 밖의 변화가 새 판을 열어요|솔직한 대화가 필요해요|비상금을 꼭 챙기세요|차선책을 준비하면 든든해요
+별|⭐|소원이 가까워지는 희망의 해|이상형에 가까운 인연이 보여요|장기 계획이 빛을 봐요|재능을 알아보는 사람이 생겨요
+달|🌘|불안해도 확인하며 천천히 가세요|오해는 바로 풀어 주세요|솔깃한 제안은 다시 확인하세요|서류와 일정을 한 번 더 보세요
+태양|☀️|모든 일이 환하게 풀리는 대길|밝고 행복한 만남이 있어요|재물운이 활짝 열려요|합격과 성공 소식이 와요
+심판|📯|그동안의 노력이 보상받아요|기회가 다시 찾아와요|묵은 돈 문제가 풀려요|재도전이 성공해요
+세계|🌍|목표를 완성하는 해|관계가 결실을 맺어요|목표한 금액에 닿아요|큰일을 멋지게 마무리해요`.split('\n').map(l=>l.split('|'));
+const P=['총운','연애운','재물운','일·학업운'],$=id=>document.getElementById(id);
+let picked;
+function ask(){$('ask').textContent=`${P[picked.length]} 카드를 골라 주세요 (${picked.length+1}/4)`}
+function show(){
+  const n=$('name').value.trim();
+  $('title').textContent=(n?n+'님의':'나의')+' 2027년 운세';
+  $('cards').innerHTML=picked.map((c,i)=>`<article><small>${P[i]}</small><h2>${c[1]} ${c[0]}</h2><p>${c[i+2]}</p></article>`).join('');
+  $('copy').textContent='결과 복사하기';
+  $('pick').hidden=true;$('result').hidden=false;scrollTo(0,0);
+}
+function start(){
+  const d=[...D];
+  for(let i=d.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[d[i],d[j]]=[d[j],d[i]]}
+  picked=[];
+  $('deck').replaceChildren(...d.map((c,i)=>{
+    const b=document.createElement('button');
+    b.className='c';b.textContent='未';b.setAttribute('aria-label',i+1+'번째 카드');
+    b.onclick=()=>{b.disabled=true;picked.push(c);picked.length<4?ask():show()};
+    return b;
+  }));
+  $('pick').hidden=false;$('result').hidden=true;ask();
+}
+$('again').onclick=start;
+$('copy').onclick=async()=>{
+  const t=[$('title').textContent,...picked.map((c,i)=>`${P[i]} [${c[0]}] ${c[i+2]}`),...(/^(file|content):/.test(location.protocol)?[]:['나도 뽑기 👉 https://claude.ai/artifact/3caAou8DVWhoad9eVk2dMe'])].join('\n');
+  let ok=true;
+  try{await navigator.clipboard.writeText(t)}
+  catch{const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();ok=document.execCommand('copy');a.remove()}
+  $('copy').textContent=ok?'복사했어요':'복사가 안 되면 화면을 캡처해 주세요';
+};
+start();
+</script>
+</body>
+</html>
